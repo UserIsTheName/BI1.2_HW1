@@ -14,11 +14,9 @@ const book_postHandler = async (res_data) => {
   if (Array.isArray(res_data)) {
     await bookModel.insertMany(res_data);
     return { msg: "OK" };
-  } else if (bookModel.isArray(res_data) === false) {
-    await bookModel.create(res_data);
-    return { msg: "OK" };
   } else {
-    return { msg: "NOT OK" };
+   await bookModel.create(res_data);
+    return { msg: "OK" };
   }
 };
 
