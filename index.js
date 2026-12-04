@@ -69,7 +69,7 @@ await bookModel.findOneAndDelete({_id:id})
 }
 
 
-app.delete("/bookes_delete/:id",async(req,res)=>{
+app.delete("/books_delete/:id",async(req,res)=>{
   try{
 const bookId=  req.params.id;
   await bookDeleteHandler(bookId)
