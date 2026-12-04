@@ -61,6 +61,24 @@ app.get("/books", async (req, res) => {
     res.status(500).json({ error: "an error oquired" });
   }
 });
+
+//Delete the Data 
+
+const bookDeleteHandler=async(id)=>{
+await bookModel.findOneAndDelete({_id:id})
+}
+
+
+app.delete("/bookes_delete/:id",async(req,res)=>{
+  try{
+const bookId=  req.params.id;
+  await bookDeleteHandler(bookId)
+  res.status(200).json({message:"Book Deleted successfully"})
+}
+  catch(err){
+  res.status(500).json({message:"an error oquired!"})
+  }
+})
 //DB connection handler
 const ConnectionHandler = async () => {
   try {
